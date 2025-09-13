@@ -1,6 +1,12 @@
-# chatbot.py
-
 import re
+
+# Synonyms for symptoms
+symptom_synonyms = {
+    "headache": ["headache", "head pain", "migraine", "aching head", "head throbbing"],
+    "temperature": ["temperature", "fever", "high temp", "raised temperature", "hot body"],
+    "cough": ["cough", "coughing", "dry cough", "wet cough", "hacking cough"],
+    "stomach pain": ["stomach pain", "belly ache", "abdominal pain", "tummy ache", "cramps"],
+}
 
 # Define rule-based responses
 responses = {
@@ -14,10 +20,11 @@ responses = {
 def get_response(user_input):
     user_input = user_input.lower()
 
-    # Check for keywords in input
-    for symptom, reply in responses.items():
-        if re.search(rf"\b{symptom}\b", user_input):
-            return reply
+    # Check for synonyms in the input
+    for symptom, synonyms in symptom_synonyms.items():
+        for synonym in synonyms:
+            if re.search(rf"\b{re.escape(synonym)}\b", user_input):
+                return responses[symptom]
     
     # Fallback if no match
     return responses["no match"]
